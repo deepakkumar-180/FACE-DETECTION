@@ -55,5 +55,119 @@ iv) Perform face detection with label in real-time video from webcam.
 - Step 5: Exit loop and close windows when ESC key (key code 27) is pressed  
 - Step 6: Release video capture and destroy all OpenCV windows  
 # PROGRAM
+```
+
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Load the images
+img = cv2.imread('face.png', 0)
+eye_img = cv2.imread('face.png', 0)
+
+# Display original image
+plt.figure(figsize=(6, 6))
+plt.imshow(img, cmap='gray')
+plt.title("Original Image")
+plt.axis('off')
+plt.show()
+
+# Extract ROI
+roi = img[100:300, 100:300]
+
+plt.imshow(roi, cmap='gray')
+plt.title("ROI Image")
+plt.axis('off')
+plt.show()
+
+# Load Haar Cascade classifiers
+face_cascade = cv2.CascadeClassifier(
+    cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'
+)
+
+eye_cascade = cv2.CascadeClassifier(
+    cv2.data.haarcascades + 'haarcascade_eye.xml'
+)
+
+# Face detection function
+def detect_face(image):
+    image = image.copy()
+    faces = face_cascade.detectMultiScale(image, 1.3, 5)
+
+    for (x, y, w, h) in faces:
+        cv2.rectangle(image, (x, y), (x+w, y+h), 255, 10)
+
+    return image
+
+# Eye detection function
+def detect_eyes(image):
+    image = image.copy()
+    eyes = eye_cascade.detectMultiScale(image, 1.3, 5)
+
+    for (x, y, w, h) in eyes:
+        cv2.rectangle(image, (x, y), (x+w, y+h), 255, 10)
+
+    return image
+
+# Display face detection
+face_result = detect_face(img)
+
+plt.imshow(face_result, cmap='gray')
+plt.title("Face Detection")
+plt.axis('off')
+plt.show()
+
+# Display eye detection
+eye_result = detect_eyes(eye_img)
+
+plt.imshow(eye_result, cmap='gray')
+plt.title("Eye Detection")
+plt.axis('off')
+plt.show()
+
+# Real-time face detection using webcam
+cap = cv2.VideoCapture(0)
+
+while True:
+    ret, frame = cap.read()
+
+    if not ret:
+        print("Camera Not Available")
+        break
+
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    faces = face_cascade.detectMultiScale(gray, 1.3, 5)
+
+    if len(faces) > 0:
+        message = "FACE DETECTED SUCCESSFULLY"
+    else:
+        message = "NO FACE DETECTED"
+
+    for (x, y, w, h) in faces:
+        cv2.rectangle(frame, (x, y), (x+w, y+h),
+                      (0, 255, 0), 2)
+
+        cv2.putText(frame, message, (x, y-10),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.7, (0, 255, 0), 2)
+
+    cv2.imshow("Real-Time Face Detection", frame)
+
+    # Press ESC to exit webcam
+    if cv2.waitKey(1) & 0xFF == 27:
+        break
+
+cap.release()
+cv2.destroyAllWindows()
+print("Face Detection Program Completed Successfully")
+
+```
 # OUTPUT
+<img width="481" height="504" alt="download" src="https://github.com/user-attachments/assets/8f0ffe7d-8a75-4369-ae3f-f4bfdf2f9573" />
+<img width="389" height="411" alt="download" src="https://github.com/user-attachments/assets/edb4591a-8bef-4274-9837-7845a05e4583" />
+<img width="389" height="411" alt="download" src="https://github.com/user-attachments/assets/581efa26-ee60-42eb-b95b-2b1b024f1677" />
+<img width="389" height="411" alt="download" src="https://github.com/user-attachments/assets/e4da142b-c8e9-4f93-98aa-0fcdd15372ab" />
+
+
 # RESULT
+Face Detection Program Completed Successfully
