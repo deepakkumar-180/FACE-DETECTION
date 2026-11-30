@@ -1,4 +1,4 @@
-# Face Detection using Haar Cascades with OpenCV and Matplotlib
+# EXP12- Face Detection using Haar Cascades with OpenCV and Matplotlib
 # NAME : DEEPAKKUMAR S
 # REG NO : 212225230042
 ## Aim
